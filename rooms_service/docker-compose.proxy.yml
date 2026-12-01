@@ -1,0 +1,48 @@
+
+name: rooms-service-backend
+
+services:
+  rooms-service-api:
+    container_name: rooms-service-api-container
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        HTTP_PROXY: http://${PROXY_USER}:${PROXY_PASSWORD}@10.12.0.205:3128
+        HTTPS_PROXY: http://${PROXY_USER}:${PROXY_PASSWORD}@10.12.0.205:3128
+        http_proxy: http://${PROXY_USER}:${PROXY_PASSWORD}@10.12.0.205:3128
+        https_proxy: http://${PROXY_USER}:${PROXY_PASSWORD}@10.12.0.205:3128
+    ports:
+      - "${PORT}:${PORT}"
+    environment:
+      PORT: ${PORT}
+      MONGODB_URI: ${MONGODB_URI}
+      PROXY_USER: ${PROXY_USER}
+      PROXY_PASSWORD: ${PROXY_PASSWORD}
+      HTTP_PROXY: http://${PROXY_USER}:${PROXY_PASSWORD}@10.12.0.205:3128
+      HTTPS_PROXY: http://${PROXY_USER}:${PROXY_PASSWORD}@10.12.0.205:3128
+      http_proxy: http://${PROXY_USER}:${PROXY_PASSWORD}@10.12.0.205:3128
+      https_proxy: http://${PROXY_USER}:${PROXY_PASSWORD}@10.12.0.205:3128
+      NO_PROXY: localhost,127.0.0.1,rooms-service-mongo-db
+      no_proxy: localhost,127.0.0.1,rooms-service-mongo-db
+    depends_on:
+      - rooms-service-mongo-db
+    networks:
+      - rooms-service-network
+    restart: always
+
+  rooms-service-mongo-db:
+    image: mongo:7.0
+    container_name: rooms-service-mongo-db-container
+    environment:
+      MONGO_INITDB_DATABASE: ${MONGO_INITDB_DATABASE}
+    volumes:
+      - ./rooms-service-db:/data/db
+    ports:
+      - "${MONGODB_HOST_PORT}:27017"
+    networks:
+      - rooms-service-network
+
+networks:
+  rooms-service-network:
+    driver: bridge

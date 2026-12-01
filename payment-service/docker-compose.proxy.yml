@@ -1,0 +1,57 @@
+
+name: payment-service-backend
+
+services:
+  payment-service-api:
+    image: maven:3.9-eclipse-temurin-25-alpine
+    container_name: payment-service-api-container
+    working_dir: /app
+    volumes:
+      - .:/app
+      - maven_cache:/root/.m2
+      - ./maven-settings.xml:/root/.m2/settings.xml:ro
+    command: mvn clean spring-boot:run
+    ports:
+      - "${PORT}:${PORT}"
+    environment:
+      PORT: ${PORT}
+      SPRING_DATASOURCE_URL: ${SPRING_DATASOURCE_URL}
+      SPRING_DATASOURCE_USERNAME: ${SPRING_DATASOURCE_USERNAME}
+      SPRING_DATASOURCE_PASSWORD: ${SPRING_DATASOURCE_PASSWORD}
+      SPRING_JPA_HIBERNATE_DDL_AUTO: ${SPRING_JPA_HIBERNATE_DDL_AUTO}
+      PROXY_USER: ${PROXY_USER}
+      PROXY_PASSWORD: ${PROXY_PASSWORD}
+      NO_PROXY: localhost,127.0.0.1,payment-service-mariadb-db
+      no_proxy: localhost,127.0.0.1,payment-service-mariadb-db
+    depends_on:
+      - payment-service-mariadb-db
+    networks:
+      - payment-service-network
+    restart: always
+
+  payment-service-mariadb-db:
+    image: mariadb:10.6
+    container_name: payment-service-mariadb-db-container
+
+    environment:
+      MARIADB_ROOT_PASSWORD: ${MARIADB_ROOT_PASSWORD}
+      MARIADB_DATABASE: ${MARIADB_DATABASE}
+      MARIADB_USER: ${MARIADB_USER}
+      MARIADB_PASSWORD: ${MARIADB_PASSWORD}
+
+    volumes:
+      - ./payment-service-db:/var/lib/mysql
+
+    ports:
+      - "${MARIADB_HOST_PORT}:3306"
+
+    networks:
+      - payment-service-network
+
+networks:
+  payment-service-network:
+    driver: bridge
+
+volumes:
+  maven_cache:
+    name: payment-service-maven-cache

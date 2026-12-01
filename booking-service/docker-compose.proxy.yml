@@ -1,0 +1,52 @@
+
+name: booking-service-backend
+
+services:
+  booking-service-api:
+    image: maven:3.9-eclipse-temurin-25-alpine
+    container_name: booking-service-api-container
+    working_dir: /app
+    volumes:
+      - .:/app
+      - maven_cache:/root/.m2
+      - ./maven-settings.xml:/root/.m2/settings.xml:ro
+    command: mvn clean spring-boot:run
+    ports:
+      - "${PORT}:${PORT}"
+    environment:
+      PORT: ${PORT}
+      SPRING_DATASOURCE_URL: ${SPRING_DATASOURCE_URL}
+      SPRING_DATASOURCE_USERNAME: ${SPRING_DATASOURCE_USERNAME}
+      SPRING_DATASOURCE_PASSWORD: ${SPRING_DATASOURCE_PASSWORD}
+      SPRING_JPA_HIBERNATE_DDL_AUTO: ${SPRING_JPA_HIBERNATE_DDL_AUTO}
+      PROXY_USER: ${PROXY_USER}
+      PROXY_PASSWORD: ${PROXY_PASSWORD}
+      NO_PROXY: localhost,127.0.0.1,booking-service-postgres-db
+      no_proxy: localhost,127.0.0.1,booking-service-postgres-db
+    depends_on:
+      - booking-service-postgres-db
+    networks:
+      - booking-service-network
+    restart: always
+
+  booking-service-postgres-db:
+    image: postgres:16
+    container_name: booking-service-postgres-db-container
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+    volumes:
+      - ./booking-service-db:/var/lib/postgresql/data
+    ports:
+      - "${POSTGRES_HOST_PORT}:5432"
+    networks:
+      - booking-service-network
+
+networks:
+  booking-service-network:
+    driver: bridge
+
+volumes:
+  maven_cache:
+    name: booking-service-maven-cache

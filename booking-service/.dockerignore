@@ -1,0 +1,33 @@
+
+# Local database
+booking-service-db/
+
+# Maven build artifacts
+target/
+
+# Git files and directories
+.git/
+.gitignore
+.gitattributes
+
+# IDE
+.idea/
+*.iml
+.vscode/
+
+# Operating system
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
+
+# Temporary files
+*.tmp
+*.swp
+*~
+
+# Docker Compose files (not required for image builds)
+docker-compose.yml
+docker-compose.proxy.yml

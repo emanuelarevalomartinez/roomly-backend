@@ -1,0 +1,21 @@
+# Dependencias
+node_modules
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# Build
+dist
+coverage
+
+# Git
+.git
+.gitignore
+
+# Variables de entorno
+.env
+.env.*
+!.env.example
+
+# Bases de datos locales
+rooms-service-db/

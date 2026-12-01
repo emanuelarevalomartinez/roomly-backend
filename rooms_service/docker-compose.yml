@@ -1,0 +1,34 @@
+name: rooms-service-backend
+
+services:
+  rooms-service-api:
+    container_name: rooms-service-api-container
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "${PORT}:${PORT}"
+    environment:
+      - PORT=${PORT}
+      - MONGODB_URI=${MONGODB_URI}
+    depends_on:
+      - rooms-service-mongo-db
+    networks:
+      - rooms-service-network
+    restart: always
+
+  rooms-service-mongo-db:
+    image: mongo:7.0
+    container_name: rooms-service-mongo-db-container
+    environment:
+      MONGO_INITDB_DATABASE: ${MONGO_INITDB_DATABASE}
+    volumes:
+      - ./rooms-service-db:/data/db
+    ports:
+      - "${MONGODB_HOST_PORT}:27017"
+    networks:
+      - rooms-service-network
+
+networks:
+  rooms-service-network:
+    driver: bridge
