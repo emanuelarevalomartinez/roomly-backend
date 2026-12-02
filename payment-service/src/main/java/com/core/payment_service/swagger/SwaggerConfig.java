@@ -13,7 +13,7 @@ import org.springframework.context.annotation.Configuration;
 @RequiredArgsConstructor
 public class SwaggerConfig {
     @Bean
-    public OpenAPI identityGatewayOpenAPI() {
+    public OpenAPI PaymentServiceOpenAPI() {
         return new OpenAPI()
                 .info(new Info()
                         .title("Payment Service - API")
@@ -25,7 +25,7 @@ public class SwaggerConfig {
                                         .type(SecurityScheme.Type.HTTP)
                                         .scheme("bearer")
                                         .bearerFormat("JWT")
-                                        .description("payment Service Token"))
+                                        .description("Payment Service Token"))
                 );
     }
 }

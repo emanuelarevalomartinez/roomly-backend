@@ -1,0 +1,80 @@
+
+syntax = "proto3";
+
+package rooms_service.room_types.v1;
+
+option java_package = "com.core.gateway.grpc.roomtype";
+option java_multiple_files = true;
+
+service RoomTypeService {
+  rpc CreateRoomType(CreateRoomTypeRequest) returns (RoomTypeResponse);
+  rpc FindAllRoomTypes(FindAllRoomTypesRequest) returns (FindAllRoomTypesResponse);
+  rpc FindRoomTypeById(FindRoomTypeByIdRequest) returns (RoomTypeResponse);
+  rpc FindRoomTypesByHotel(FindRoomTypesByHotelRequest) returns (FindAllRoomTypesResponse);
+  rpc UpdateRoomType(UpdateRoomTypeRequest) returns (RoomTypeResponse);
+  rpc DeleteRoomType(DeleteRoomTypeRequest) returns (DeleteRoomTypeResponse);
+}
+
+message CreateRoomTypeRequest {
+  string hotelId = 1;
+  string name = 2;
+  optional string description = 3;
+  int32 capacity = 4;
+  optional string bedConfiguration = 5;
+  repeated string amenities = 6;
+  string basePrice = 7;
+  string currency = 8;
+  optional string status = 9;
+}
+
+message FindAllRoomTypesRequest {
+}
+
+message FindRoomTypeByIdRequest {
+  string id = 1;
+}
+
+message FindRoomTypesByHotelRequest {
+  string hotelId = 1;
+}
+
+message UpdateRoomTypeRequest {
+  string id = 1;
+  optional string hotelId = 2;
+  optional string name = 3;
+  optional string description = 4;
+  optional int32 capacity = 5;
+  optional string bedConfiguration = 6;
+  optional string basePrice = 7;
+  optional string currency = 8;
+  repeated string amenities = 9;
+  optional string status = 10;
+}
+
+message DeleteRoomTypeRequest {
+  string id = 1;
+}
+
+message RoomTypeResponse {
+  string id = 1;
+  string hotelId = 2;
+  string name = 3;
+  optional string description = 4;
+  int32 capacity = 5;
+  optional string bedConfiguration = 6;
+  repeated string amenities = 7;
+  string basePrice = 8;
+  string currency = 9;
+  string status = 10;
+  string createdAt = 11;
+  string updatedAt = 12;
+}
+
+message FindAllRoomTypesResponse {
+  repeated RoomTypeResponse roomTypes = 1;
+}
+
+message DeleteRoomTypeResponse {
+  string id = 1;
+  string message = 2;
+}

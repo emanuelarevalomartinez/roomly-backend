@@ -8,13 +8,16 @@ services:
       dockerfile: Dockerfile
     ports:
       - "${PORT}:${PORT}"
+      - "${GRPC_PORT}:${GRPC_PORT}"
     environment:
       - PORT=${PORT}
       - MONGODB_URI=${MONGODB_URI}
+      - GRPC_PORT=${GRPC_PORT}
     depends_on:
       - rooms-service-mongo-db
     networks:
       - rooms-service-network
+      - roomly-shared-network
     restart: always
 
   rooms-service-mongo-db:
@@ -32,3 +35,5 @@ services:
 networks:
   rooms-service-network:
     driver: bridge
+  roomly-shared-network:
+    name: roomly-shared-network

@@ -4,11 +4,13 @@ import * as joi from 'joi';
 interface EnvVars {
     PORT: number;
     MONGODB_URI: string;
+    GRPC_PORT: number;
 }
 
 const envSchema = joi.object({
     PORT: joi.number().required(),
     MONGODB_URI: joi.string().required(),
+    GRPC_PORT: joi.number().required(),
 })
 .unknown(true);
 
@@ -25,4 +27,5 @@ const envVars: EnvVars = value;
 export const envs = {
     port: envVars.PORT,
     mongoDbUrl: envVars.MONGODB_URI,
+    grpcPort: envVars.GRPC_PORT,
 }

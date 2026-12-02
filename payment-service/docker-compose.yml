@@ -15,9 +15,10 @@ services:
       - SPRING_DATASOURCE_PASSWORD=${SPRING_DATASOURCE_PASSWORD}
       - SPRING_JPA_HIBERNATE_DDL_AUTO=${SPRING_JPA_HIBERNATE_DDL_AUTO:-update}
     depends_on:
-      - payment-service-postgres-db
+      - payment-service-mariadb-db
     networks:
       - payment-service-network
+      - roomly-shared-network
     restart: always
 
   payment-service-mariadb-db:
@@ -38,3 +39,5 @@ services:
 networks:
   payment-service-network:
     driver: bridge
+  roomly-shared-network:
+    name: roomly-shared-network

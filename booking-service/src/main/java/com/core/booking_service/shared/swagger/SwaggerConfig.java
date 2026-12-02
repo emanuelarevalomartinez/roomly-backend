@@ -13,7 +13,7 @@ import org.springframework.context.annotation.Configuration;
 @RequiredArgsConstructor
 public class SwaggerConfig {
     @Bean
-    public OpenAPI identityGatewayOpenAPI() {
+    public OpenAPI BookingServiceOpenAPI() {
         return new OpenAPI()
                 .info(new Info()
                         .title("Booking Service - API")

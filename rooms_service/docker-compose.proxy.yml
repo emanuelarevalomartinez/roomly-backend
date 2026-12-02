@@ -14,21 +14,24 @@ services:
         https_proxy: http://${PROXY_USER}:${PROXY_PASSWORD}@10.12.0.205:3128
     ports:
       - "${PORT}:${PORT}"
+      - "${GRPC_PORT}:${GRPC_PORT}"
     environment:
       PORT: ${PORT}
       MONGODB_URI: ${MONGODB_URI}
+      GRPC_PORT: ${GRPC_PORT}
       PROXY_USER: ${PROXY_USER}
       PROXY_PASSWORD: ${PROXY_PASSWORD}
       HTTP_PROXY: http://${PROXY_USER}:${PROXY_PASSWORD}@10.12.0.205:3128
       HTTPS_PROXY: http://${PROXY_USER}:${PROXY_PASSWORD}@10.12.0.205:3128
       http_proxy: http://${PROXY_USER}:${PROXY_PASSWORD}@10.12.0.205:3128
       https_proxy: http://${PROXY_USER}:${PROXY_PASSWORD}@10.12.0.205:3128
-      NO_PROXY: localhost,127.0.0.1,rooms-service-mongo-db
-      no_proxy: localhost,127.0.0.1,rooms-service-mongo-db
+      NO_PROXY: localhost,127.0.0.1,booking-service-postgres-db,payment-service-api,rooms-service-api,booking-service-api
+      no_proxy: localhost,127.0.0.1,booking-service-postgres-db,payment-service-api,rooms-service-api,booking-service-api
     depends_on:
       - rooms-service-mongo-db
     networks:
       - rooms-service-network
+      - roomly-shared-network
     restart: always
 
   rooms-service-mongo-db:
@@ -46,3 +49,5 @@ services:
 networks:
   rooms-service-network:
     driver: bridge
+  roomly-shared-network:
+    name: roomly-shared-network

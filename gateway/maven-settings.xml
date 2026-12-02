@@ -1,0 +1,15 @@
+
+<settings>
+    <proxies>
+        <proxy>
+            <id>http-proxy</id>
+            <active>true</active>
+            <protocol>http</protocol>
+            <host>10.12.0.205</host>
+            <port>3128</port>
+            <username>${env.PROXY_USER}</username>
+            <password>${env.PROXY_PASSWORD}</password>
+            <nonProxyHosts>localhost|127.0.0.1|booking-service-postgres-db</nonProxyHosts>
+        </proxy>
+    </proxies>
+</settings>

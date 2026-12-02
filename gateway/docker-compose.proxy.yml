@@ -1,0 +1,38 @@
+name: roomly-gateway-backend
+
+services:
+  roomly-gateway-api:
+    image: maven:3.9-eclipse-temurin-25
+    container_name: roomly-gateway-api-container
+    working_dir: /app
+    volumes:
+      - .:/app
+      - maven_cache:/root/.m2
+      - ./maven-settings.xml:/root/.m2/settings.xml:ro
+    command: mvn clean spring-boot:run
+    ports:
+      - "${PORT}:${PORT}"
+    environment:
+      PORT: ${PORT}
+      ROOMS_GRPC_HOST: ${ROOMS_GRPC_HOST}
+      ROOMS_GRPC_PORT: ${ROOMS_GRPC_PORT}
+      PROXY_USER: ${PROXY_USER}
+      PROXY_PASSWORD: ${PROXY_PASSWORD}
+      NO_PROXY: localhost,127.0.0.1,booking-service-api,payment-service-api,rooms-service-api,keycloak
+      no_proxy: localhost,127.0.0.1,booking-service-api,payment-service-api,rooms-service-api,keycloak
+      # Si más adelante usas RestClient/WebClient desde el gateway:
+      # JAVA_TOOL_OPTIONS: "-Dhttp.nonProxyHosts=localhost|127.0.0.1|booking-service-api|payment-service-api|rooms-service-api|keycloak"
+    networks:
+      - roomly-gateway-network
+      - roomly-shared-network
+    restart: always
+
+networks:
+  roomly-gateway-network:
+    driver: bridge
+  roomly-shared-network:
+    name: roomly-shared-network
+
+volumes:
+  maven_cache:
+    name: roomly-gateway-maven-cache

@@ -1,0 +1,73 @@
+
+syntax = "proto3";
+
+package rooms_service.rooms.v1;
+
+option java_package = "com.core.gateway.grpc.room";
+option java_multiple_files = true;
+
+service RoomService {
+  rpc CreateRoom(CreateRoomRequest) returns (RoomResponse);
+  rpc FindAllRooms(FindAllRoomsRequest) returns (FindAllRoomsResponse);
+  rpc FindRoomById(FindRoomByIdRequest) returns (RoomResponse);
+  rpc FindRoomsByHotel(FindRoomsByHotelRequest) returns (FindAllRoomsResponse);
+  rpc FindRoomsByRoomType(FindRoomsByRoomTypeRequest) returns (FindAllRoomsResponse);
+  rpc UpdateRoom(UpdateRoomRequest) returns (RoomResponse);
+  rpc DeleteRoom(DeleteRoomRequest) returns (DeleteRoomResponse);
+}
+
+message CreateRoomRequest {
+  string hotelId = 1;
+  string roomTypeId = 2;
+  string roomNumber = 3;
+  optional int32 floor = 4;
+  optional string status = 5;
+}
+
+message FindAllRoomsRequest {
+}
+
+message FindRoomByIdRequest {
+  string id = 1;
+}
+
+message FindRoomsByHotelRequest {
+  string hotelId = 1;
+}
+
+message FindRoomsByRoomTypeRequest {
+  string roomTypeId = 1;
+}
+
+message UpdateRoomRequest {
+  string id = 1;
+  optional string hotelId = 2;
+  optional string roomTypeId = 3;
+  optional string roomNumber = 4;
+  optional int32 floor = 5;
+  optional string status = 6;
+}
+
+message DeleteRoomRequest {
+  string id = 1;
+}
+
+message RoomResponse {
+  string id = 1;
+  string hotelId = 2;
+  string roomTypeId = 3;
+  string roomNumber = 4;
+  optional int32 floor = 5;
+  string status = 6;
+  string createdAt = 7;
+  string updatedAt = 8;
+}
+
+message FindAllRoomsResponse {
+  repeated RoomResponse rooms = 1;
+}
+
+message DeleteRoomResponse {
+  string id = 1;
+  string message = 2;
+}

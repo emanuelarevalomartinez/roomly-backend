@@ -3,7 +3,7 @@ name: booking-service-backend
 
 services:
   booking-service-api:
-    image: maven:3.9-eclipse-temurin-25-alpine
+    image: maven:3.9-eclipse-temurin-25
     container_name: booking-service-api-container
     working_dir: /app
     volumes:
@@ -21,12 +21,13 @@ services:
       SPRING_JPA_HIBERNATE_DDL_AUTO: ${SPRING_JPA_HIBERNATE_DDL_AUTO}
       PROXY_USER: ${PROXY_USER}
       PROXY_PASSWORD: ${PROXY_PASSWORD}
-      NO_PROXY: localhost,127.0.0.1,booking-service-postgres-db
-      no_proxy: localhost,127.0.0.1,booking-service-postgres-db
+      NO_PROXY: localhost,127.0.0.1,booking-service-postgres-db,payment-service-api,rooms-service-api,booking-service-api
+      no_proxy: localhost,127.0.0.1,booking-service-postgres-db,payment-service-api,rooms-service-api,booking-service-api
     depends_on:
       - booking-service-postgres-db
     networks:
       - booking-service-network
+      - roomly-shared-network
     restart: always
 
   booking-service-postgres-db:
@@ -46,6 +47,8 @@ services:
 networks:
   booking-service-network:
     driver: bridge
+  roomly-shared-network:
+    name: roomly-shared-network
 
 volumes:
   maven_cache:
