@@ -1,0 +1,38 @@
+name: booking-service-backend
+
+services:
+  booking-service-api:
+    image: emanuelarevalomartinez/roomly_booking_service:latest
+    container_name: booking-service-api-container
+    ports:
+      - "${PORT}:${PORT}"
+    environment:
+      - PORT=${PORT}
+      - SPRING_DATASOURCE_URL=${SPRING_DATASOURCE_URL}
+      - SPRING_DATASOURCE_USERNAME=${SPRING_DATASOURCE_USERNAME}
+      - SPRING_DATASOURCE_PASSWORD=${SPRING_DATASOURCE_PASSWORD}
+      - SPRING_JPA_HIBERNATE_DDL_AUTO=${SPRING_JPA_HIBERNATE_DDL_AUTO}
+    depends_on:
+      - booking-service-postgres-db
+    networks:
+      - booking-service-network
+    restart: always
+
+  booking-service-postgres-db:
+    image: postgres:16
+    container_name: booking-service-postgres-db-container
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+    volumes:
+      - ./booking-service-db:/var/lib/postgresql/data
+    ports:
+      - "${POSTGRES_HOST_PORT}:5432"
+    networks:
+      - booking-service-network
+    restart: always
+
+networks:
+  booking-service-network:
+    driver: bridge

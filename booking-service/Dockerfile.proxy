@@ -1,0 +1,45 @@
+
+FROM maven:3.9-eclipse-temurin-25-alpine AS build
+WORKDIR /app
+
+ARG PROXY_HOST
+ARG PROXY_PORT
+ARG PROXY_USER
+ARG PROXY_PASSWORD
+
+
+RUN mkdir -p /root/.m2 && cat > /root/.m2/settings.xml <<EOF
+<settings>
+  <proxies>
+    <proxy>
+      <id>http-proxy</id>
+      <active>true</active>
+      <protocol>http</protocol>
+      <host>${PROXY_HOST}</host>
+      <port>${PROXY_PORT}</port>
+      <username>${PROXY_USER}</username>
+      <password>${PROXY_PASSWORD}</password>
+    </proxy>
+    <proxy>
+      <id>https-proxy</id>
+      <active>true</active>
+      <protocol>https</protocol>
+      <host>${PROXY_HOST}</host>
+      <port>${PROXY_PORT}</port>
+      <username>${PROXY_USER}</username>
+      <password>${PROXY_PASSWORD}</password>
+    </proxy>
+  </proxies>
+</settings>
+EOF
+
+COPY pom.xml .
+RUN mvn dependency:go-offline -B
+
+COPY src ./src
+RUN mvn clean package -DskipTests
+
+FROM eclipse-temurin:25-jre-alpine
+WORKDIR /app
+COPY --from=build /app/target/*.jar app.jar
+ENTRYPOINT ["java", "-jar", "app.jar"]
