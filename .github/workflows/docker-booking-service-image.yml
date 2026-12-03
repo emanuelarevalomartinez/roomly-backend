@@ -25,5 +25,5 @@ jobs:
       run: |
         echo "Login init"
         docker login -u $DOCKER_USER -p $DOCKER_PASSWORD
-        echo: "Login end"
+        echo "Login end"
         
