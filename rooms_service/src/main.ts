@@ -37,6 +37,8 @@ async function bootstrap() {
     }),
   );
 
+  
+
   await app.listen();
   logger.log(`Rooms gRPC microservice listening on port ${envs.grpcPort}`);
 }
