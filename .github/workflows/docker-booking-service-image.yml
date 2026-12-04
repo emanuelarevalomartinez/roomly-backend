@@ -1,10 +1,16 @@
-name: Docker Image CI
+name: Docker Booking Service Image CI
 
 on:
   push:
     branches: [ "main" ]
+    paths:
+      - 'booking-service/**'
+      - '.github/workflows/docker-booking-service-image.yml'
   pull_request:
     branches: [ "main" ]
+    paths:
+      - 'booking-service/**'
+      - '.github/workflows/docker-booking-service-image.yml'
 
 jobs:
 
@@ -18,12 +24,35 @@ jobs:
       with:
         fetch-depth: 0
 
+    - name: Git Semantic Version
+      id: version
+      uses: PaulHatch/semantic-version@v6.0.7
+      with:
+        major_pattern: "major:"
+        minor_pattern: "feat:"
+        version_format: "${major}.${minor}.${patch}-prerelease${increment}"
+
     - name: Docker login
       env:
         DOCKER_USER: ${{ secrets.DOCKER_USER }}
         DOCKER_PASSWORD: ${{ secrets.DOCKER_PASSWORD }}
       run: |
         echo "Login init"
-        docker login -u $DOCKER_USER -p $DOCKER_PASSWORD
+        echo "$DOCKER_PASSWORD" | docker login -u "$DOCKER_USER" --password-stdin
         echo "Login end"
+
+    - name: Build Docker Image
+      working-directory: booking-service
+      env:
+        NEW_VERSION: ${{ steps.version.outputs.version }}
+      run: |
+        docker build -t emanuelarevalomartinez/roomly_booking_service:$NEW_VERSION .
+        docker build -t emanuelarevalomartinez/roomly_booking_service:latest .
+
+    - name: Push Docker Image
+      env:
+        NEW_VERSION: ${{ steps.version.outputs.version }}
+      run: |
+        docker push emanuelarevalomartinez/roomly_booking_service:$NEW_VERSION
+        docker push emanuelarevalomartinez/roomly_booking_service:latest
         
