@@ -4,7 +4,7 @@ name: booking-service-backend
 services:
   booking-service-api:
     image: maven:3.9-eclipse-temurin-25
-    container_name: booking-service-api-container
+    container_name: roomly-booking-service-api-container
     working_dir: /app
     volumes:
       - .:/app
@@ -32,7 +32,7 @@ services:
 
   booking-service-postgres-db:
     image: postgres:16
-    container_name: booking-service-postgres-db-container
+    container_name: roomly-booking-service-postgres-db-container
     environment:
       POSTGRES_USER: ${POSTGRES_USER}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}

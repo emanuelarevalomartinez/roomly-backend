@@ -3,7 +3,7 @@ name: payment-service-backend
 services:
   payment-service-api:
     image: emanuelarevalomartinez/roomly_payment_service:latest
-    container_name: payment-service-api-container
+    container_name: roomly-payment-service-api-container
     ports:
       - "${PORT}:${PORT}"
     environment:
@@ -21,7 +21,7 @@ services:
 
   payment-service-mariadb-db:
     image: mariadb:10.6
-    container_name: payment-service-mariadb-db-container
+    container_name: roomly-payment-service-mariadb-db-container
     environment:
       MARIADB_ROOT_PASSWORD: ${MARIADB_ROOT_PASSWORD}
       MARIADB_DATABASE: ${MARIADB_DATABASE}
