@@ -1,0 +1,38 @@
+name: rooms-service-backend
+
+services:
+  rooms-service-api:
+    container_name: rooms-service-api-container
+    image: emanuelarevalomartinez/roomly_rooms_service:latest
+    restart: always
+    depends_on:
+      - rooms-service-mongo-db
+    ports:
+      - "${PORT}:${PORT}"
+      - "${GRPC_PORT}:${GRPC_PORT}"
+    environment:
+      - PORT=${PORT}
+      - MONGODB_URI=${MONGODB_URI}
+      - GRPC_PORT=${GRPC_PORT}
+    networks:
+      - rooms-service-network
+      - roomly-shared-network
+
+  rooms-service-mongo-db:
+    container_name: rooms-service-mongo-db-container
+    image: mongo:7.0
+    restart: always
+    ports:
+      - "${MONGODB_HOST_PORT}:27017"
+    volumes:
+      - ./rooms-service-db:/data/db
+    environment:
+      MONGO_INITDB_DATABASE: ${MONGO_INITDB_DATABASE}
+    networks:
+      - rooms-service-network
+
+networks:
+  rooms-service-network:
+    driver: bridge
+  roomly-shared-network:
+    name: roomly-shared-network

@@ -1,0 +1,22 @@
+name: roomly-gateway-backend
+
+services:
+  gateway-api:
+    image: emanuelarevalomartinez/roomly_gateway_service:latest
+    container_name: roomly-gateway-api-container
+    ports:
+      - "${PORT}:${PORT}"
+    environment:
+      - PORT=${PORT}
+      - ROOMS_GRPC_HOST=${ROOMS_GRPC_HOST}
+      - ROOMS_GRPC_PORT=${ROOMS_GRPC_PORT}
+    networks:
+      - roomly-gateway-network
+      - roomly-shared-network
+    restart: always
+
+networks:
+  roomly-gateway-network:
+    driver: bridge
+  roomly-shared-network:
+    name: roomly-shared-network

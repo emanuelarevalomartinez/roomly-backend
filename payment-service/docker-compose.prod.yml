@@ -1,0 +1,42 @@
+name: payment-service-backend
+
+services:
+  payment-service-api:
+    image: emanuelarevalomartinez/roomly_payment_service:latest
+    container_name: payment-service-api-container
+    ports:
+      - "${PORT}:${PORT}"
+    environment:
+      - PORT=${PORT}
+      - SPRING_DATASOURCE_URL=${SPRING_DATASOURCE_URL}
+      - SPRING_DATASOURCE_USERNAME=${SPRING_DATASOURCE_USERNAME}
+      - SPRING_DATASOURCE_PASSWORD=${SPRING_DATASOURCE_PASSWORD}
+      - SPRING_JPA_HIBERNATE_DDL_AUTO=${SPRING_JPA_HIBERNATE_DDL_AUTO:-update}
+    depends_on:
+      - payment-service-mariadb-db
+    networks:
+      - payment-service-network
+      - roomly-shared-network
+    restart: always
+
+  payment-service-mariadb-db:
+    image: mariadb:10.6
+    container_name: payment-service-mariadb-db-container
+    environment:
+      MARIADB_ROOT_PASSWORD: ${MARIADB_ROOT_PASSWORD}
+      MARIADB_DATABASE: ${MARIADB_DATABASE}
+      MARIADB_USER: ${MARIADB_USER}
+      MARIADB_PASSWORD: ${MARIADB_PASSWORD}
+    volumes:
+      - ./payment-service-db:/var/lib/mysql
+    ports:
+      - "${MARIADB_HOST_PORT}:3306"
+    networks:
+      - payment-service-network
+    restart: always
+
+networks:
+  payment-service-network:
+    driver: bridge
+  roomly-shared-network:
+    name: roomly-shared-network

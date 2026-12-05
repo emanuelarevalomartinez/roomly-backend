@@ -16,6 +16,7 @@ services:
       - booking-service-postgres-db
     networks:
       - booking-service-network
+      - roomly-shared-network
     restart: always
 
   booking-service-postgres-db:
@@ -36,3 +37,5 @@ services:
 networks:
   booking-service-network:
     driver: bridge
+  roomly-shared-network:
+    name: roomly-shared-network

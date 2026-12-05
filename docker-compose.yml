@@ -1,7 +1,7 @@
 name: roomly-backend-orchestrator
 
 include:
-  - ./rooms_service/docker-compose.yml
+  - ./gateway/docker-compose.yml
   - ./booking-service/docker-compose.yml
   - ./payment-service/docker-compose.yml
   - ./rooms_service/docker-compose.yml
