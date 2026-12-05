@@ -2,7 +2,7 @@ name: rooms-service-backend
 
 services:
   rooms-service-api:
-    container_name: rooms-service-api-container
+    container_name: roomly-rooms-service-api-container
     image: emanuelarevalomartinez/roomly_rooms_service:latest
     restart: always
     depends_on:
@@ -19,7 +19,7 @@ services:
       - roomly-shared-network
 
   rooms-service-mongo-db:
-    container_name: rooms-service-mongo-db-container
+    container_name: roomly-rooms-service-mongo-db-container
     image: mongo:7.0
     restart: always
     ports:
