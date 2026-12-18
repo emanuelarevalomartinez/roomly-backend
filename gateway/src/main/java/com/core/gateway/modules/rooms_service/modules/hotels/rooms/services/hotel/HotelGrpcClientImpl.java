@@ -1,19 +1,18 @@
-package com.core.gateway.modules.rooms_service.modules.hotels.rooms.services;
+package com.core.gateway.modules.rooms_service.modules.hotels.rooms.services.hotel;
 
 import com.core.gateway.grpc.hotel.HotelServiceGrpc;
 import com.core.gateway.modules.rooms_service.modules.hotels.rooms.dto.hotel.CreateHotelRequest;
-import com.core.gateway.modules.rooms_service.modules.hotels.rooms.dto.hotel.UpdateHotelRequest;
-import com.core.gateway.modules.rooms_service.modules.hotels.rooms.dto.hotel.HotelResponse;
 import com.core.gateway.modules.rooms_service.modules.hotels.rooms.dto.hotel.DeleteHotelResponse;
-import com.core.gateway.modules.rooms_service.modules.hotels.rooms.mappers.HotelGrpcMapper;
+import com.core.gateway.modules.rooms_service.modules.hotels.rooms.dto.hotel.HotelResponse;
+import com.core.gateway.modules.rooms_service.modules.hotels.rooms.dto.hotel.UpdateHotelRequest;
+import com.core.gateway.modules.rooms_service.modules.hotels.rooms.mappers.hotel.HotelGrpcMapper;
 
 import io.grpc.ManagedChannel;
 import io.grpc.ManagedChannelBuilder;
 
 import jakarta.annotation.PreDestroy;
 
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+import lombok.extern.log4j.Log4j2;
 
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
@@ -21,15 +20,13 @@ import org.springframework.stereotype.Service;
 import java.util.List;
 
 @Service
-public class HotelGrpcClient {
-
-    private static final Logger log =
-            LoggerFactory.getLogger(HotelGrpcClient.class);
+@Log4j2
+public class HotelGrpcClientImpl implements HotelGrpcClient {
 
     private final ManagedChannel channel;
     private final HotelServiceGrpc.HotelServiceBlockingStub stub;
 
-    public HotelGrpcClient(
+    public HotelGrpcClientImpl(
             @Value("${rooms.grpc.host}") String host,
             @Value("${rooms.grpc.port}") int port
     ) {

@@ -1,10 +1,10 @@
-package com.core.gateway.modules.rooms_service.modules.hotels.rooms.controllers;
+package com.core.gateway.modules.rooms_service.modules.hotels.rooms.controllers.hotel;
 
 import com.core.gateway.modules.rooms_service.modules.hotels.rooms.dto.hotel.CreateHotelRequest;
-import com.core.gateway.modules.rooms_service.modules.hotels.rooms.dto.hotel.UpdateHotelRequest;
-import com.core.gateway.modules.rooms_service.modules.hotels.rooms.dto.hotel.HotelResponse;
 import com.core.gateway.modules.rooms_service.modules.hotels.rooms.dto.hotel.DeleteHotelResponse;
-import com.core.gateway.modules.rooms_service.modules.hotels.rooms.services.HotelGrpcClient;
+import com.core.gateway.modules.rooms_service.modules.hotels.rooms.dto.hotel.HotelResponse;
+import com.core.gateway.modules.rooms_service.modules.hotels.rooms.dto.hotel.UpdateHotelRequest;
+import com.core.gateway.modules.rooms_service.modules.hotels.rooms.services.hotel.HotelGrpcClient;
 
 import jakarta.validation.Valid;
 
