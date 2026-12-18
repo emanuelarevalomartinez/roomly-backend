@@ -1,9 +1,9 @@
-package com.core.gateway.modules.rooms_service.modules.hotels.rooms.mappers;
+package com.core.gateway.modules.rooms_service.modules.hotels.rooms.mappers.hotel;
 
 import com.core.gateway.modules.rooms_service.modules.hotels.rooms.dto.hotel.CreateHotelRequest;
-import com.core.gateway.modules.rooms_service.modules.hotels.rooms.dto.hotel.UpdateHotelRequest;
-import com.core.gateway.modules.rooms_service.modules.hotels.rooms.dto.hotel.HotelResponse;
 import com.core.gateway.modules.rooms_service.modules.hotels.rooms.dto.hotel.DeleteHotelResponse;
+import com.core.gateway.modules.rooms_service.modules.hotels.rooms.dto.hotel.HotelResponse;
+import com.core.gateway.modules.rooms_service.modules.hotels.rooms.dto.hotel.UpdateHotelRequest;
 
 public final class HotelGrpcMapper {
 

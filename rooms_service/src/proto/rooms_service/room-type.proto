@@ -30,9 +30,9 @@ message UpdateRoomTypeRequest {
   optional string description = 4;
   optional int32 capacity = 5;
   optional string bedConfiguration = 6;
-  repeated string amenities = 7;
-  optional string basePrice = 8;
-  optional string currency = 9;
+  optional string basePrice = 7;
+  optional string currency = 8;
+  repeated string amenities = 9;
   optional string status = 10;
 }
 
@@ -56,7 +56,7 @@ message RoomTypeResponse {
   string name = 3;
   optional string description = 4;
   int32 capacity = 5;
-  string bedConfiguration = 6;
+  optional string bedConfiguration = 6;
   repeated string amenities = 7;
   string basePrice = 8;
   string currency = 9;

@@ -1,0 +1,5 @@
+
+
+incluir la paginacion de todos los listar,
+
+cambiar el maper de hotel en el microservicio de rooms
