@@ -5,3 +5,5 @@ include:
   - ./booking-service/docker-compose.proxy.yml
   - ./payment-service/docker-compose.proxy.yml
   - ./rooms_service/docker-compose.proxy.yml
+  - ./infrastructure/kafka/docker-compose.yml
+  - ./infrastructure/keycloak/docker-compose.yml

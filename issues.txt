@@ -3,3 +3,9 @@
 incluir la paginacion de todos los listar,
 
 cambiar el maper de hotel en el microservicio de rooms
+
+conectar en todos los compose los servicios de keycloack y de kafka
+
+definir un primer envio de datos mediante kafka para entender como funciona
+
+revisar los flujos de crear room en el servicios de rooms_service porque no deberia ser posible añadir un nuevo room si el hotelID y el roomTypeId son diferentes es decir el roomTypeId no pertenece a dicho hotel
