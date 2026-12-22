@@ -16,6 +16,8 @@ services:
       PORT: ${PORT}
       ROOMS_GRPC_HOST: ${ROOMS_GRPC_HOST}
       ROOMS_GRPC_PORT: ${ROOMS_GRPC_PORT}
+      BOOKING_GRPC_HOST: ${BOOKING_GRPC_HOST}
+      BOOKING_GRPC_PORT: ${BOOKING_GRPC_PORT}
       PROXY_USER: ${PROXY_USER}
       PROXY_PASSWORD: ${PROXY_PASSWORD}
       NO_PROXY: localhost,127.0.0.1,booking-service-api,payment-service-api,rooms-service-api,keycloak

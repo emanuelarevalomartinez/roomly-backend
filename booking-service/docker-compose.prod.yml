@@ -6,8 +6,10 @@ services:
     container_name: roomly-booking-service-api-container
     ports:
       - "${PORT}:${PORT}"
+      - "${GRPC_PORT}:${GRPC_PORT}"
     environment:
       - PORT=${PORT}
+      - GRPC_PORT=${GRPC_PORT}
       - SPRING_DATASOURCE_URL=${SPRING_DATASOURCE_URL}
       - SPRING_DATASOURCE_USERNAME=${SPRING_DATASOURCE_USERNAME}
       - SPRING_DATASOURCE_PASSWORD=${SPRING_DATASOURCE_PASSWORD}

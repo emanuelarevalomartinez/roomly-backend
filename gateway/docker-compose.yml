@@ -12,6 +12,8 @@ services:
       - PORT=${PORT}
       - ROOMS_GRPC_HOST=${ROOMS_GRPC_HOST}
       - ROOMS_GRPC_PORT=${ROOMS_GRPC_PORT}
+      - BOOKING_GRPC_HOST=${BOOKING_GRPC_HOST}
+      - BOOKING_GRPC_PORT=${BOOKING_GRPC_PORT}
     networks:
       - roomly-gateway-network
       - roomly-shared-network

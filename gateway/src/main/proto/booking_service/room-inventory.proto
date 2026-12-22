@@ -1,0 +1,66 @@
+syntax = "proto3";
+
+package booking_service.room_inventory.v1;
+
+option java_package = "com.core.gateway.grpc.roominventory";
+option java_multiple_files = true;
+
+service RoomInventoryService {
+  rpc CreateRoomInventory(CreateRoomInventoryRequest) returns (RoomInventoryResponse);
+  rpc FindAllRoomInventories(FindAllRoomInventoriesRequest) returns (FindAllRoomInventoriesResponse);
+  rpc FindRoomInventoryById(FindRoomInventoryByIdRequest) returns (RoomInventoryResponse);
+  rpc UpdateRoomInventory(UpdateRoomInventoryRequest) returns (RoomInventoryResponse);
+  rpc DeleteRoomInventory(DeleteRoomInventoryRequest) returns (DeleteRoomInventoryResponse);
+}
+
+message CreateRoomInventoryRequest {
+  string hotelId = 1;
+  string roomTypeId = 2;
+  string inventoryDate = 3;
+  int32 totalQuantity = 4;
+  optional int32 reservedQuantity = 5;
+}
+
+message FindAllRoomInventoriesRequest {
+  optional string hotelId = 1;
+  optional string roomTypeId = 2;
+  optional string inventoryDate = 3;
+}
+
+message FindRoomInventoryByIdRequest {
+  string id = 1;
+}
+
+message UpdateRoomInventoryRequest {
+  string id = 1;
+  optional string hotelId = 2;
+  optional string roomTypeId = 3;
+  optional string inventoryDate = 4;
+  optional int32 totalQuantity = 5;
+  optional int32 reservedQuantity = 6;
+}
+
+message DeleteRoomInventoryRequest {
+  string id = 1;
+}
+
+message RoomInventoryResponse {
+  string id = 1;
+  string hotelId = 2;
+  string roomTypeId = 3;
+  string inventoryDate = 4;
+  int32 totalQuantity = 5;
+  int32 reservedQuantity = 6;
+  int32 available = 7;
+  string createdAt = 8;
+  string updatedAt = 9;
+}
+
+message FindAllRoomInventoriesResponse {
+  repeated RoomInventoryResponse roomInventories = 1;
+}
+
+message DeleteRoomInventoryResponse {
+  string id = 1;
+  string message = 2;
+}
